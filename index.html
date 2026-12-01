@@ -129,28 +129,41 @@
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
     document.querySelectorAll('.rv').forEach(el=>io.observe(el));
   </script>
-  <!-- ===== BACKGROUND MUSIC ===== -->
-  <audio id="bgm" src="music.m4a" loop preload="auto"></audio>
+
+  <!-- ===== ENTER SCREEN: the tap on this button starts the music ===== -->
+  <div id="enter" class="enter">
+    <div class="enter-box">
+      <div class="logo">RAHEL <b>ACADEMY</b></div>
+      <button id="enterBtn" class="btn">Tap to enter</button>
+      <small>🔊 Sound on</small>
+    </div>
+  </div>
+
+  <!-- ===== BACKGROUND MUSIC (it tries music.mp3 first, then music.m4a) ===== -->
+  <audio id="bgm" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+    <source src="music.m4a" type="audio/mp4">
+  </audio>
   <button id="musicBtn" class="music-btn" aria-label="Toggle music">🔇</button>
   <script>
     const bgm = document.getElementById('bgm');
     const mbtn = document.getElementById('musicBtn');
+    const enter = document.getElementById('enter');
     bgm.volume = 0.5;                       // 0 = silent, 1 = full volume
-    let tried = false;
     function setIcon(){ mbtn.textContent = bgm.paused ? '🔇' : '🔊'; }
-    // Start music on the visitor's first tap anywhere on the page
-    document.addEventListener('click', function(){
-      if (tried) return;
-      tried = true;
+    // Tap to enter: opens the page and starts the music
+    document.getElementById('enterBtn').addEventListener('click', function(){
       bgm.play().then(setIcon).catch(function(){});
+      enter.classList.add('hide');
+      setTimeout(function(){ enter.remove(); }, 700);
     });
-    // The button turns music on/off
-    mbtn.addEventListener('click', function(e){
-      e.stopPropagation();
-      tried = true;
+    // The round button turns music on/off
+    mbtn.addEventListener('click', function(){
       if (bgm.paused) { bgm.play().catch(function(){}); } else { bgm.pause(); }
       setIcon();
     });
+    bgm.addEventListener('play', setIcon);
+    bgm.addEventListener('pause', setIcon);
   </script>
 </body>
 </html>
