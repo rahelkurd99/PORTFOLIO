@@ -4,12 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Rahel Academy – Portfolio</title>
+  <meta name="description" content="Rahel Academy: PowerPoint slides, academic seminars, reports and research for university and institute students.">
+  <meta name="theme-color" content="#09060c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
   <script>document.documentElement.className='js'</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;600;800&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="progress" id="prog"></div>
 
   <!-- ===== MENU ===== -->
   <nav class="nav">
@@ -29,6 +33,7 @@
     <div class="hero-pic"><img src="rahel_photo.jpg" alt="Rahel"></div>
     <div class="wrap">
       <div class="hero-text">
+        <div class="badge">🎓 <span>Computer Science student at the <b>College of Computer Science &amp; Informatics</b></span></div><br>
         <span class="kicker">PRESENTATIONS · ACADEMIC REPORTS · RESEARCH</span>
         <h1>Hi, I’m <em>Rahel</em><br>Academic Designer</h1>
         <p class="lead">I design PowerPoint slides, prepare seminars, write academic reports and conduct research for university and institute students.</p>
@@ -37,8 +42,9 @@
           <a class="btn ghost" href="https://instagram.com/rahel_academy" target="_blank" rel="noopener">@rahel_academy</a>
         </div>
         <div class="trust">
-          <div><b>100+</b><span>Followers</span></div>
-          <div><b>10+</b><span>Posts</span></div>
+          <div><b class="cnt" data-to="100" data-s="+">100+</b><span>Followers</span></div>
+          <div><b class="cnt" data-to="10" data-s="+">10+</b><span>Posts</span></div>
+          <div><b>Free</b><span>for students in need</span></div>
         </div>
       </div>
     </div>
@@ -56,6 +62,7 @@
       <span class="eyebrow">ABOUT ME</span>
       <h2>Academic work that makes <em>learning simpler</em></h2>
       <p class="sub">Academic services tailored for university and institute students: clean, modern and well structured, so you can present with confidence.</p>
+      <p class="sub" style="margin-top:14px">I’m a Computer Science student at the College of Computer Science and Informatics, so I know exactly what students need and how stressful deadlines can be.</p>
     </div>
     <div class="svc">
       <div class="glass rv"><i>📊</i><div><h3>PowerPoint &amp; Slides</h3><p>Modern, clean presentations designed with smooth animations and clear structure.</p></div></div>
@@ -95,6 +102,18 @@
     </div>
   </div></section>
 
+  <!-- ===== FREE FOR STUDENTS ===== -->
+  <section id="free" style="padding-bottom:10px"><div class="wrap">
+    <div class="free rv">
+      <div class="ico">💛</div>
+      <div>
+        <h3>Free for students who can’t afford it</h3>
+        <p>Money should never stop a student from learning. If you can’t afford our services, all of them are completely free for you. Just send me a message.</p>
+      </div>
+      <a class="btn" href="https://wa.me/9647755134202" target="_blank" rel="noopener">Ask for free help</a>
+    </div>
+  </div></section>
+
   <!-- ===== CONTACT ===== -->
   <section id="contact" style="padding-bottom:20px"><div class="wrap">
     <div class="contact rv">
@@ -128,6 +147,9 @@
     // Makes sections fade in while you scroll
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
     document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+    // Thin red bar at the top that shows how far you scrolled
+    var prog=document.getElementById('prog');
+    addEventListener('scroll',function(){var d=document.documentElement;prog.style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%'},{passive:true});
   </script>
   <!-- ===== ENTER SCREEN (loading + welcome + tap to enter) ===== -->
   <div id="enter" class="enter">
@@ -149,16 +171,18 @@
       <div id="welcome" class="welcome">
         <h2>Welcome to<br><em>Rahel Academy</em><br>Portfolio</h2>
         <p class="ku" dir="rtl">بەخێربێیت بۆ پۆرتفۆلیۆی ڕەهێڵ ئەکادێمی</p>
-        <button id="enterBtn" class="btn">Tap to enter</button>
+        <button id="enterBtn" class="orb" aria-label="Tap to enter"><span>ENTER</span></button>
+        <div class="orb-label">Tap to enter</div>
         <small id="status"></small>
       </div>
 
       <!-- Tip for phones held upright -->
-      <div class="rotate-hint"><span class="phone"></span>For the best view, rotate your phone to landscape</div>
+      <div class="rotate-hint"><span class="phone"></span>Turn your phone sideways (landscape) for the best view</div>
     </div>
   </div>
 
   <audio id="bgm" loop></audio>
+  <a class="wa-btn" href="https://wa.me/9647755134202" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
   <button id="musicBtn" class="music-btn" aria-label="Toggle music">🔇</button>
 
   <script>
@@ -173,6 +197,19 @@
     var status = document.getElementById('status');
     var s2 = document.getElementById('s2');
     var s3 = document.getElementById('s3');
+    // Numbers in the hero count up after you enter
+    var cnts = [].slice.call(document.querySelectorAll('.cnt'));
+    cnts.forEach(function(el){ el.textContent = '0' + (el.dataset.s || ''); });
+    function countUp(){
+      cnts.forEach(function(el){
+        var to = +el.dataset.to, s = el.dataset.s || '', t = Date.now();
+        (function step(){
+          var k = Math.min(1, (Date.now() - t) / 1600);
+          el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + s;
+          if (k < 1) requestAnimationFrame(step);
+        })();
+      });
+    }
     var target = 0, shown = 0, loaded = false, failed = false, finished = false;
     var t0 = Date.now();
     var MIN_TIME = 2600;            // the intro lasts at least 2.6 seconds
@@ -232,6 +269,7 @@
     document.getElementById('enterBtn').addEventListener('click', function(){
       if (loaded) { var p = bgm.play(); if (p && p.catch) p.catch(function(){}); }
       enter.classList.add('hide');
+      setTimeout(countUp, 300);
       setTimeout(function(){ enter.remove(); }, 700);
     });
 
@@ -240,8 +278,8 @@
       if (!bgm.src) return;
       if (bgm.paused) { var p = bgm.play(); if (p && p.catch) p.catch(function(){}); } else { bgm.pause(); }
     });
-    bgm.addEventListener('pause', setIcon);
     bgm.addEventListener('play', setIcon);
+    bgm.addEventListener('pause', setIcon);
   })();
   </script>
 </body>
