@@ -102,3 +102,10 @@ footer p{color:var(--mu);font-size:14px;max-width:260px;margin:10px 0 0}
   .fgrid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:520px){.projects{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+/* ===== MOVING PHOTO (slow zoom + pulsing red glow) ===== */
+.hero-pic{overflow:hidden}
+.hero-pic img{animation:floatPhoto 14s ease-in-out infinite alternate;transform-origin:50% 30%}
+@keyframes floatPhoto{from{transform:scale(1) translateY(0)}to{transform:scale(1.07) translateY(-2%)}}
+.hero::after{content:"";position:absolute;right:-5%;top:10%;width:60%;height:70%;background:radial-gradient(circle,rgba(255,42,42,.35),transparent 65%);filter:blur(30px);mix-blend-mode:screen;pointer-events:none;animation:glowPulse 4s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{opacity:.35}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero-pic img,.hero::after{animation:none}}
