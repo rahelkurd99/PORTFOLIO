@@ -1,128 +1,306 @@
-RAHEL ACADEMY
-Home
-About
-Projects
-Workflow
-FAQ
-Contact
-ENکوردی
-Get in touch
-Rahel
-🎓 Computer Science student at the College of Computer Science & Informatics
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl" class="js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rahel Academy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="progress" id="progress"></div>
 
-PRESENTATIONS · ACADEMIC REPORTS · RESEARCH
-Hi, I’m Rahel
-Academic Designer
-I design PowerPoint slides, prepare seminars, write academic reports and conduct research for university and institute students.
+  <div class="enter" id="enterScreen">
+    <div class="enter-box">
+      <div class="logo">RAHEL <b>ACADEMY</b></div>
+      <div class="load" id="loadBox">
+        <div class="pct"><span id="pctNum">0</span>%</div>
+        <div class="bar"><i id="barFill"></i></div>
+        <ul class="steps3">
+          <li class="on"><b>٠١</b> ئامادەکردن</li>
+          <li id="st2"><b>٠٢</b> دیزاین</li>
+          <li id="st3"><b>٠٣</b> تەواوبوون</li>
+        </ul>
+      </div>
+      <div class="welcome" id="welcomeBox">
+        <h2>بەخێربێیت بۆ<br><em>ڕەهێڵ ئەکادیمی</em></h2>
+        <button class="btn" id="enterBtn" type="button">چوونە ژوورەوە</button>
+        <small>خزمەتگوزاریی ئەکادیمی و دیزاین</small>
+      </div>
+      <div class="rotate-hint">
+        <span class="phone"></span>
+        <span>بۆ ئەزموونێکی باشتر دەتوانیت مۆبایلەکەت بسووڕێنیت</span>
+      </div>
+    </div>
+  </div>
 
-See my work @rahel_academy
-0+Followers
-0+Posts
-Freefor students in need
-01PowerPoint & Slides 02Academic Seminars 03Academic Reports 04Research
-ABOUT ME
-Academic work that makes learning simpler
-Academic services tailored for university and institute students: clean, modern and well structured, so you can present with confidence.
+  <nav class="nav">
+    <a href="#" class="logo">RAHEL <b>ACADEMY</b></a>
+    <ul>
+      <li><a href="#services">خزمەتگوزارییەکان</a></li>
+      <li><a href="#projects">کارەکان</a></li>
+      <li><a href="#process">شێوازی کار</a></li>
+      <li><a href="#faq">پرسیارەکان</a></li>
+    </ul>
+    <a href="#contact" class="btn">پەیوەندی</a>
+  </nav>
 
-I’m a Computer Science student at the College of Computer Science and Informatics, so I know exactly what students need and how stressful deadlines can be.
+  <header class="hero">
+    <div class="hero-pic">
+      <img src="hero-image.jpg" alt="وێنەی سەرەکی">
+    </div>
+    <div class="wrap">
+      <div class="hero-text">
+        <div class="badge"><b>نوێ</b> • ڕاپۆرت و سمیناری ئەکادیمی بە کوالێتی بەرز</div>
+        <span class="kicker">دیزاین و ئەکادیمیا</span>
+        <h1>داهێنان بە<br><em>خێرایی</em> و وردی</h1>
+        <p class="lead">ئامادەکردنی سمینار، ڕاپۆرتی زانکۆ، پاوەرپۆینت و دیزاینی وێب بە شێوازێکی سەردەمی و ڕێکخراو.</p>
+        <div class="row">
+          <a href="#contact" class="btn">داواکاری بکە</a>
+          <a href="#projects" class="btn ghost">بینینی کارەکان</a>
+        </div>
+        <div class="trust">
+          <div><b>+١٥٠</b><span>پڕۆژەی تەواوکراو</span></div>
+          <div><b>١٠٠٪</b><span>پابەندبوون بە کات</span></div>
+          <div><b>٢٤/٧</b><span>پشتگیری و وەڵامدانەوە</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="chips">
+      <div class="wrap">
+        <span><b>•</b> پاوەرپۆینت (Morph)</span>
+        <span><b>•</b> ڕاپۆرتی ئەکادیمی</span>
+        <span><b>•</b> وێب دیزاین (HTML/CSS)</span>
+      </div>
+    </div>
+  </header>
 
-📊
-PowerPoint & Slides
-Modern, clean presentations designed with smooth animations and clear structure.
+  <section id="services">
+    <div class="wrap split rv">
+      <div>
+        <span class="eyebrow">خزمەتگوزارییەکان</span>
+        <h2>چی پێشکەش دەکەین؟</h2>
+        <p class="sub">هەموو کارەکان بە ڕەچاوکردنی ستانداردی ئەکادیمی، ڕێکخستنی دەق و دیزاینی سەرنجڕاکێش ئامادە دەکرێن.</p>
+      </div>
+      <div class="svc">
+        <div class="glass">
+          <i>📊</i>
+          <div>
+            <h3>عەرضی پاوەرپۆینت و سمینار</h3>
+            <p>سلایدی ڕێکخراو بە جووڵەی نەرم و دیزاینی گونجاو بۆ پێشکەشکردن لە زانکۆ.</p>
+          </div>
+        </div>
+        <div class="glass">
+          <i>📄</i>
+          <div>
+            <h3>نووسین و ڕێکخستنی ڕاپۆرت</h3>
+            <p>داڕشتن و ڕێکخستنی ڕاپۆرتی زانستی و ئەکادیمی بە زمان و فۆرماتی دروست.</p>
+          </div>
+        </div>
+        <div class="glass">
+          <i>💻</i>
+          <div>
+            <h3>پەڕەی وێب و پۆرتفۆلیۆ</h3>
+            <p>دروستکردنی لاپەڕەی تایبەت و ناساندنی پڕۆژەکان بە شێوازی مۆدێرن و وەڵامدەرەوە.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-🎤
-Academic Seminars
-Well-organized seminar content and visual slides for confident presentations.
+  <section id="projects">
+    <div class="wrap rv">
+      <div class="head">
+        <span class="eyebrow">نموونەی کارەکان</span>
+        <h2>هەندێک لە پڕۆژەکان</h2>
+      </div>
+      <div class="projects">
+        <a href="#contact" class="proj">
+          <span class="go">↗</span>
+          <small>سمینار</small>
+          <h3>سمیناری لۆژیکی فازی لە زیرەکی دەستکرد</h3>
+        </a>
+        <a href="#contact" class="proj">
+          <span class="go">↗</span>
+          <small>ڕاپۆرت</small>
+          <h3>ڕاپۆرتی مێژوویی و ئەکادیمی</h3>
+        </a>
+        <a href="#contact" class="proj">
+          <span class="go">↗</span>
+          <small>وێب</small>
+          <h3>پۆرتفۆلیۆی کەسی و براندینگ</h3>
+        </a>
+      </div>
+    </div>
+  </section>
 
-📄
-Reports & Research
-Structured academic reports and reliable research with accurate sources.
+  <section id="process">
+    <div class="wrap rv">
+      <span class="eyebrow">شێوازی کارکردن</span>
+      <h2>چۆن کارەکەت ئامادە دەبێت؟</h2>
+      <div class="steps">
+        <div class="step glass">
+          <b>٠١</b>
+          <h3>ناردنی وردەکاری</h3>
+          <p>بابەت، کاتی پێویست و تێبینیەکانت بنێرە.</p>
+        </div>
+        <div class="step glass">
+          <b>٠٢</b>
+          <h3>پلان و دیزاین</h3>
+          <p>پێکهاتە و دیزاینێکی گونجاو بۆ بابەتەکە دادەنرێت.</p>
+        </div>
+        <div class="step glass">
+          <b>٠٣</b>
+          <h3>پێداچوونەوە</h3>
+          <p>دەستکاری و ڕێکخستن بەپێی داواکاریی تۆ ئەنجام دەدرێت.</p>
+        </div>
+        <div class="step glass">
+          <b>٠٤</b>
+          <h3>ڕادەستکردن</h3>
+          <p>فایلی کۆتایی بە ڕێکی و لە کاتی دیاریکراودا دەگاتە دەستت.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-PORTFOLIO SHOWCASE
-Selected Works & Featured Projects
-A look at my latest posts and reels on Instagram.
+  <section>
+    <div class="wrap rv">
+      <div class="free">
+        <div class="ico">⚡</div>
+        <div>
+          <h3>پێویستت بە ڕاوێژ یان پێداچوونەوە هەیە؟</h3>
+          <p>پێش دەستپێکردن دەتوانیت بیرۆکەی پڕۆژەکەت تاوتوێ بکەیت و باشترین شێواز هەڵبژێریت.</p>
+        </div>
+        <a href="#contact" class="btn">دەستپێبکە</a>
+      </div>
+    </div>
+  </section>
 
-↗REEL
-Medical Presentations
-↗REEL
-My Homeland
-↗REEL
-Kurdish Clothes
-↗POST
-Academic Report
-↗REEL
-Motivation
-↗POST
-Your Presentation with Rahel Academy
-HOW IT WORKS
-From topic to final slides in four steps
-1
-Send your topic
-Message me your subject, deadline and requirements.
+  <section id="faq">
+    <div class="wrap rv">
+      <span class="eyebrow">پرسیارە باوەکان</span>
+      <h2>وەڵامی پرسیارەکانت</h2>
+      <div class="faq">
+        <details>
+          <summary>ئامادەکردنی سمینار یان ڕاپۆرت چەند کاتی دەوێت؟</summary>
+          <p>بەپێی درێژی بابەت و ئاڵۆزیی دیزاین دەگۆڕێت، بەڵام زۆر بە خێرایی و بە ڕەچاوکردنی کاتەکەت ڕێکدەخرێت.</p>
+        </details>
+        <details>
+          <summary>دەتوانم داوای گۆڕانکاری بکەم دوای بینینی کارەکە؟</summary>
+          <p>بەڵێ، دەتوانیت تێبینیەکانت بنێریت بۆ ڕێکخستن و باشترکردنی کۆتایی.</p>
+        </details>
+      </div>
 
-2
-Research & outline
-I collect reliable sources and plan a clear structure.
+      <div class="reviews">
+        <figure class="review">
+          <blockquote>"ڕێکخستن و دیزاینی سلایدەکان زۆر سەرنجڕاکێش و ڕوون بوو، کارەکە لە کاتی خۆیدا تەواو بوو."</blockquote>
+          <figcaption><b>خوێندکاری زانکۆ</b> • سمینار و پاوەرپۆینت</figcaption>
+        </figure>
+        <div class="review cta">
+          <h3>تۆش پڕۆژەت هەیە؟</h3>
+          <p>پەیوەندی بکە و وردەکاریی کارەکەت بنێرە.</p>
+          <a href="#contact" class="btn">پەیوەندی بکە</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-3
-Design
-Clean slides or a formatted report, made to fit your style.
+  <section id="contact">
+    <div class="wrap rv">
+      <div class="contact">
+        <span class="eyebrow">پەیوەندی</span>
+        <h2>پڕۆژەکەت دەستپێبکە</h2>
+        <p class="sub">بۆ داواکردنی ڕاپۆرت، سمینار یان دیزاینی وێب، لە ڕێگەی دوگمەکانی خوارەوە پەیوەندی بکە.</p>
+        <div class="row">
+          <a href="#" class="btn">ناردنی نامە</a>
+          <a href="#services" class="btn ghost">خزمەتگوزارییەکان</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-4
-Review & deliver
-We polish the details together, then I send the final files.
+  <footer>
+    <div class="wrap">
+      <div class="fgrid">
+        <div>
+          <div class="logo">RAHEL <b>ACADEMY</b></div>
+          <p>خزمەتگوزاریی ئەکادیمی و دیزاین بە کوالێتی و ڕێکخستنی مۆدێرن.</p>
+        </div>
+        <div>
+          <h4>بەشەکان</h4>
+          <ul>
+            <li><a href="#services">خزمەتگوزارییەکان</a></li>
+            <li><a href="#projects">کارەکان</a></li>
+            <li><a href="#process">شێوازی کار</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>زیاتر</h4>
+          <ul>
+            <li><a href="#faq">پرسیارەکان</a></li>
+            <li><a href="#contact">پەیوەندی</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>پەیوەندی</h4>
+          <ul>
+            <li><a href="#contact">تێلێگرام / ئینستاگرام</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copy">© ٢٠٢٦ Rahel Academy — هەموو مافەکان پارێزراون.</div>
+    </div>
+  </footer>
 
-💛
-Free for students who can’t afford it
-Money should never stop a student from learning. If you can’t afford our services, all of them are completely free for you. Just send me a message.
+  <a href="#contact" class="wa-btn" title="پەیوەندی">💬</a>
+  <button class="music-btn" id="musicBtn" type="button" title="مۆسیقا">🎵</button>
 
-Ask for free help
-FAQ
-Frequently asked questions
-Who are your services for?
-How do I start?
-Is it really free for students who can’t afford it?
-How long does it take?
-Can I ask for changes?
-STUDENT REVIEWS
-What students say
-Worked with me?
-Tell me how it went and your review can appear here.
+  <script>
+    const progressEl = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      progressEl.style.width = scrolled + '%';
+    });
 
-Send your review
-Let’s work together
-Any questions? Send me a message.
+    const reveals = document.querySelectorAll('.rv');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('on');
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
 
-DM me on Instagram Facebook WhatsApp Telegram
-RAHEL ACADEMY
-Presentations, seminars, reports and research for students.
+    const pctNum = document.getElementById('pctNum');
+    const barFill = document.getElementById('barFill');
+    const loadBox = document.getElementById('loadBox');
+    const welcomeBox = document.getElementById('welcomeBox');
+    const enterScreen = document.getElementById('enterScreen');
+    const enterBtn = document.getElementById('enterBtn');
+    const st2 = document.getElementById('st2');
+    const st3 = document.getElementById('st3');
 
-NAVIGATION
-Home
-About
-Projects
-Workflow
-SOCIAL
-Instagram
-Facebook
-WhatsApp
-Telegram
-DIRECT
-@rahel_academy
-© 2026 Rahel Academy. All rights reserved.
-Englishکوردی
-RAHEL ACADEMY
-100%
-01 Loading
-02 Music
-03 Welcome
-Welcome to
-Rahel Academy
-Portfolio
-بەخێربێیت بۆ پۆرتفۆلیۆی ڕەهێڵ ئەکادێمی
+    let pct = 0;
+    const timer = setInterval(() => {
+      pct += 5;
+      if (pct > 100) pct = 100;
+      pctNum.textContent = pct;
+      barFill.style.width = pct + '%';
 
-ENTER
-Tap to enter
-⚠️ Music file not found, you can still enter
-Turn your phone sideways (landscape) for the best view
-💬 🔇
+      if (pct >= 40) st2.classList.add('on');
+      if (pct >= 80) st3.classList.add('on');
+
+      if (pct === 100) {
+        clearInterval(timer);
+        setTimeout(() => {
+          loadBox.classList.add('gone');
+          welcomeBox.classList.add('show');
+        }, 300);
+      }
+    }, 50);
+
+    enterBtn.addEventListener('click', () => {
+      enterScreen.classList.add('hide');
+    });
+  </script>
+</body>
+</html>
